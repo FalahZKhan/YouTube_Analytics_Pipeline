@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+body{
+    font-family: "Michroma", sans-serif;
+    font-style: normal;
+}
+@font-face {
+  font-family: 'The Led Display St';
+  src: url('./assets/fonts/The\ Led\ Display\ St.ttf') format('truetype'); /* Adjust path if needed */
+  font-weight: normal;
+  font-style: normal;
+}
+
+.home-wrapper {
+  background: linear-gradient(-55deg, #eb9595, #1c1c1c, #4d4a4a);
+  color: white;
+  min-height: 80vh;
+}
+h1{
+    font-family: 'The Led Display St';
+    font-size: 45px;
+    font-weight: 400;
+    font-style: normal;
+    color: #fc6c6c;
+
+}
+h2{
+      font-family: 'The Led Display St';
+      font-weight: 100;
+}
+h3{
+  font-family: 'The Led Display St';
+  font-weight: 35;
+}
+.home-navbar {
+  font-family: 'The Led Display St';
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 25px;
+  padding: 1rem 2rem;
+  background-color: #1a1a1a;
+  border-bottom: 2px solid #ff4c4c;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  width: 165px;
+  margin-right: 12px;
+  height: 110px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  margin-left: 1.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff4c4c;
+}
+
+.intro-section {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.intro-section h2 {
+  color: #ff4c4c;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.intro-section p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #dddddd;
+}
+/* Headings */
+.feature-section h3 {
+  color: #ff4c4c;
+  font-size: 2.2rem;
+  text-align: center;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+/* Grid of Cards */
+.feature-grid {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Individual Card */
+.feature-card {
+  background: #392f2f;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  width: 600px;
+  color: #ffffff;
+  text-align: center;
+  border: 2px solid #ff4c4c;
+  box-shadow: 0 0 15px rgba(255, 76, 76, 0.3);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+/* Link inside Card */
+.feature-card a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+/* Image */
+.feature-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+/* Title */
+.feature-card h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #f9f7f7;
+}
+
+/* Description */
+.feature-card p {
+  font-size: 1rem;
+  color: #dddddd;
+}
+
+.cta-btn-wrapper {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.pro-tip {
+  background: #1d1d2e;
+  padding: 2rem;
+  border-left: 6px solid #ff4c4c;
+  max-width: 800px;
+  margin: 3rem auto;
+  border-radius: 10px;
+  color: #dddddd;
+  font-size: 1.1rem;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  cursor:pointer;
+}
+
+.yt-facts-section {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.yt-facts-section h3 {
+  color: #ff4c4c;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.yt-facts-section ul {
+  list-style: none;
+  padding: 0;
+  max-width: 800px;
+  margin: auto;
+}
+
+.yt-facts-section li {
+  margin: 0.6rem 0;
+  font-size: 1.05rem;
+  color: #eeeeee;
+}
+.feature-card:hover h4 {
+  color: #fc6868; /* Or any highlight color you like */
+}
+.hiddenbox {
+  display: inline-block;
+  align-items: flex-start; /* aligns top edges */
+  gap: 2rem;
+  margin: 3rem auto;
+  max-width: 900px;
+  padding: 2rem;
+  background: #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 76, 76, 0.3);
+}
+
+.hiddenimg{
+  width: 700px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  margin: 10px
+}
+
+.box {
+  max-width: 900px;
+  color: #dddddd;
+}
+
+.box h3 {
+  color: #ff4c4c;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.box p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.box ul {
+  padding-left: 1.2rem;
+  margin: 1rem 0;
+}
+
+.box ul li {
+  margin-bottom: 0.7rem;
+  line-height: 1.5;
+}
+
+.feature-card h4::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+    border-radius: 35px;
+}
+
+.feature-card:hover h4::after {
+  width: 100%;
+  border: 35px;
+}
+@media (min-width: 1200px) {
+  .feature-grid {
+    flex-wrap: nowrap;
+  }
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  padding: 0.8rem 2rem;
+  background-color: #ff4c4c;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #bd0e0e;
+}
+.footer-horizontal-centered {
+  padding: 1rem 2rem;
+  background-color: #1a1a1a;
+  border-top: 2px solid #ff4c4c;
+  color: #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #ff4c4c;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: #bbbbbb;
+}
