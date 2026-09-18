@@ -5,13 +5,18 @@ from flask_cors import CORS
 import pandas as pd
 import numpy as np
 from collections import defaultdict
+import pickle
+from feature_extractor import extract_youtube_features
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins="*")
 
 # Paths
 DATA_PATH = 'data/14_youtube_video_popularity.csv'
 GRAPH_DIR = 'graphs/'
+
+model = pickle.load(open('youtube_predictor.pkl', 'rb'))
+
 
 # Load & process
 df = preprocess_data(DATA_PATH)
@@ -206,6 +211,29 @@ def tag_view_correlation():
         'total_views': group['total_views'].tolist(),
         'insight': insight
     })
+
+@app.route('/api/youtube-predictor', methods=['POST'])
+def youtube_predictor():
+    data = request.json
+    url = data.get('youtube_url')
+
+    features = extract_youtube_features(url)
+
+    if not features:
+        return jsonify({"error": "Invalid YouTube URL or video not found."}), 400
+
+    X = pd.DataFrame({
+        'tags_count': [features['tags_count']],
+        'duration_sec': [features['duration_sec']]
+    })
+    prediction = model.predict(X)[0]
+
+    return jsonify({ 'success': True,
+            'title': features['title'],
+            'duration_sec': features['duration_sec'],
+            'tags_count': features['tags_count'],
+            'predicted_views': int(prediction),
+            'model_accuracy': 0.7655})
 
 if __name__ == '__main__':
     app.run(debug=True)
