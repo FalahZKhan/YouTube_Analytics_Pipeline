@@ -5,3 +5,9 @@ numpy
 matplotlib
 seaborn
 wordcloud
+dotenv
+google-api-python-client 
+google-auth-oauthlib 
+google-auth-httplib2
+pickle
+scikit-learn
