@@ -5,7 +5,7 @@ function About() {
   const creators = [
     {
       id: 1,
-      name: "Falah Zaianb",
+      name: "Falah Zainab",
       role: "Data Scientist",
       image: "/falah.png",
       description: "Specializes in ML models and data analysis",
