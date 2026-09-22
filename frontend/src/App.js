@@ -12,42 +12,13 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Home has its own layout already */}
-        <Route path="/" element={<Home />} />
-
-        {/* Other routes use the shared Layout */}
-        <Route
-          path="/dashboard"
-          element={
-            <Layout>
-              <Dashboard />
-            </Layout>
-          }
-        />
-        <Route
-          path="/predict"
-          element={
-            <Layout>
-              <VideoPredictor />
-            </Layout>
-          }
-        />
-        <Route
-          path="/benchmark"
-          element={
-            <Layout>
-              <VideoBenchmark />
-            </Layout>
-          }
-        />
-        <Route
-          path="/about"
-          element={
-            <Layout>
-              <About />
-            </Layout>
-          }
-        />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/predict" element={<VideoPredictor />} />
+          <Route path="/benchmark" element={<VideoBenchmark />} />
+          <Route path="/about" element={<About />} />
+        </Route>
       </Routes>
     </Router>
   );
