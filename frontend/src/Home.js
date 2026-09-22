@@ -58,7 +58,7 @@ function Home() {
             </li>
           </ul>
           <p>
-            In short, YouTube analytics isn't just for pros — it’s a{" "}
+            In short, YouTube analytics isn't just for pros — it's a{" "}
             <strong>creator's compass</strong>. Understand your views, and
             you'll understand your path forward. 🚀
           </p>
@@ -81,14 +81,17 @@ function Home() {
               <img src="/ai.png" alt="AI" />
               <h4>AI Video Predictor</h4>
             </Link>
-            <p>Estimate your next video’s performance before publishing.</p>
+            <p>Estimate your next video's performance before publishing.</p>
           </div>
           <div className="feature-card">
-            <Link to="/breakdown">
-              <img src="/stat.png" alt="Stats" />
-              <h4>Video Category Breakdown</h4>
+            <Link to="/benchmark">
+              <img src="/compare.png" alt="Compare" />
+              <h4>Video Benchmark Tool</h4>
             </Link>
-            <p>Compare short, medium, and long videos for better planning.</p>
+            <p>
+              Compare multiple videos side-by-side to analyze performance
+              differences.
+            </p>
           </div>
           <div className="feature-card">
             <Link to="/about">
@@ -118,7 +121,7 @@ function Home() {
       <section className="pro-tip">
         <h3>💬 Pro Tips for Creators</h3>
         <p>
-          Successful creators don’t guess — they measure. Use analytics to
+          Successful creators don't guess — they measure. Use analytics to
           decide your content direction, not assumptions.
         </p>
       </section>
@@ -133,7 +136,7 @@ function Home() {
       <footer className="footer-horizontal-centered">
         <div className="footer-nav">
           <Link to="/dashboard">Dashboard</Link>
-          <Link to="/predict">Predictor</Link>
+          <Link to="/benchmark">Benchmark</Link>
           <Link to="/about">About</Link>
         </div>
         <div className="footer-copy">

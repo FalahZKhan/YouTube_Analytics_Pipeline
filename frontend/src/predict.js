@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import "./Predictor.css";
+import { Sparkle, Hourglass } from "lucide-react";
 
 function Predictor() {
   const [youtubeUrl, setYoutubeUrl] = useState("");
@@ -81,7 +82,15 @@ function Predictor() {
             disabled={loading}
             className="predict-button"
           >
-            {loading ? "⏳ Predicting..." : "🔮 Predict Views"}
+            {loading ? (
+              <>
+                <Hourglass size={16} /> Predicting...
+              </>
+            ) : (
+              <>
+                Predict Views <Sparkle size={16} />
+              </>
+            )}
           </button>
         </div>
         {error && <div className="error-message">{error}</div>}
@@ -185,7 +194,7 @@ function Predictor() {
       {/* Empty State */}
       {!prediction && !loading && !error && (
         <div className="empty-state">
-          <p>👉 Paste a YouTube URL above to get started</p>
+          <p>Paste a YouTube URL above to get started</p>
         </div>
       )}
     </div>
