@@ -1,325 +1,203 @@
-#  YouTube Analytics Pipeline
+# 📊 YouTube Analytics Pipeline
 
-A full-stack data science analytics platform that analyzes YouTube video performance using preprocessing, exploratory data analysis (EDA), visualization, and interactive dashboards.
-
----
-
-##  Overview
-
-This project explores patterns behind YouTube video performance using a complete analytics workflow. It processes video metadata, generates insights, visualizes trends, and presents findings through an interactive dashboard.
-
-The platform combines:
-
--  Data preprocessing
--  Statistical analysis
--  Data visualization
--  REST APIs
--  Frontend dashboard integration
-
-The goal is to understand factors affecting:
-
-- Video popularity
-- Viewer engagement
-- Viral potential
-- Performance trends
+A comprehensive full-stack data science analytics platform that analyzes YouTube video performance through preprocessing, exploratory data analysis (EDA), interactive visualizations, dynamic dashboards, and predictive modeling.
 
 ---
 
-#  Features
+## 🎯 Overview
 
-## 📊 Data Analysis
-- Exploratory Data Analysis (EDA)
-- Correlation analysis
-- Statistical summaries
-- Quartile categorization
-- Feature engineering
-- Log transformation
+This project provides a complete analytics workflow to understand patterns behind YouTube video performance. It processes video metadata, generates actionable insights, visualizes trends, and delivers findings through an intuitive interactive dashboard.
 
-## 📈 Visualizations
-- Scatter plots
-- Box plots
-- Heatmaps
-- Bar charts
-- WordClouds
-- Distribution graphs
-
-## 🌐 Full-Stack Architecture
-- Flask backend APIs
-- React frontend dashboard
-- Dynamic graph rendering
-- Interactive analytics display
-
-## 🔍 Insight Generation
-- Automated analytical insights
-- Performance trend identification
-- Engagement analysis
+**Key Capabilities:**
+- Analyze video performance metrics at scale
+- Compare multiple videos side-by-side
+- Predict video popularity based on metadata
+- Identify trends and patterns in your data
 
 ---
 
-# 🛠️ Tech Stack
+## ✨ Features
 
-## Backend
-- Python
-- Flask
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
+### 📈 Interactive Dashboard
+Visualize comprehensive video performance metrics with multiple graph types and key insights.
 
-## Frontend
-- React.js
-- Axios
-- CSS
+**Includes:**
+- Box plots for statistical distributions
+- Word clouds for tag/title analysis
+- Bar charts for category performance
+- Key performance indicators (KPIs)
 
-## Data Science Concepts Used
-- Data preprocessing
-- Feature engineering
-- Log normalization
-- Statistical analysis
-- Correlation analysis
-- Visualization engineering
+![Dashboard Preview](https://github.com/user-attachments/assets/d727b77e-4f8c-4978-96be-8d6de584f8e2)
+
+### 🎬 Video Benchmark Tool
+Compare up to 3 videos simultaneously to identify performance differences and understand competitive advantages.
+
+**Features:**
+- Side-by-side performance comparison
+- Visual graphs for easy comparison
+- Detailed comparison tables
+- **AI-Powered Insights:** Uses Mistral (via Ollama) to explain why one video outperformed others
+- **Optimized API Calls:** Redis caching stores previously retrieved categories, reducing redundant API calls
+
+![Benchmark Tool Preview](https://github.com/user-attachments/assets/a5947224-4135-4c58-b227-722fb31095cc)
+
+### 🔮 Video Popularity Predictor
+Predict video view counts using machine learning based on video characteristics.
+
+**Capabilities:**
+- Predicts view count from video metadata
+- Analyzes impact of tags and video duration
+- Uses YouTube Data API v3 for real-time data extraction
+- Powered by Linear Regression model
+
+![Predictor Preview](https://github.com/user-attachments/assets/b0ea501a-1f95-47ed-a883-d577e7882002)
 
 ---
 
-# 🏗️ Project Architecture
+## 🛠 Tech Stack
 
-```text
-Dataset
-   ↓
-Data Preprocessing
-   ↓
-Exploratory Data Analysis
-   ↓
-Visualization Generation
-   ↓
-Flask REST API
-   ↓
-React Dashboard
+### Backend
+- **Python** - Core language
+- **Flask** - Web framework
+- **Pandas & NumPy** - Data manipulation and analysis
+- **Matplotlib & Seaborn** - Data visualization
+- **Scikit-learn** - Machine learning
+- **Redis** - Caching layer
+- **Pickle** - Model serialization
+
+### Frontend
+- **React.js** - UI framework
+- **Axios** - HTTP client
+- **CSS** - Styling
+
+### AI & ML
+- **Ollama Mistral** - LLM for AI insights
+- **Linear Regression** - Popularity prediction model
+
+### External Services
+- **YouTube Data API v3** - Video metadata extraction
+
+---
+
+## 📚 Data Science Concepts
+
+This project demonstrates:
+- ✅ Data preprocessing and cleaning
+- ✅ Feature engineering
+- ✅ Log normalization
+- ✅ Statistical analysis
+- ✅ Correlation analysis
+- ✅ Visualization design
+- ✅ Machine learning model training and evaluation
+
+---
+
+## 📁 Project Structure
+
 ```
-
----
-
-# 📂 Project Structure
-
-```text
 youtube-analytics-pipeline/
 │
 ├── backend/
-│   ├── app.py
-│   ├── analysis/
-│   ├── graphs/
-│   ├── data/
-│   ├── utils/
-│   └── requirements.txt
+│   ├── app.py                 # Flask application entry point
+│   ├── models/                # Trained ML models
+│   ├── scripts/               # Data processing scripts
+│   ├── graphs/                # Generated visualizations
+│   ├── data/                  # Dataset files
+│   ├── utils/                 # Helper functions and utilities
+│   └── requirements.txt        # Python dependencies
 │
 ├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
+│   ├── src/                   # React components and pages
+│   ├── public/                # Static assets
+│   └── package.json           # npm dependencies
 │
-├── screenshots/
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-# ⚙️ Installation & Setup
+## ⚙️ Installation & Setup
 
-## 1️⃣ Clone Repository
+### Prerequisites
+- Python 3.8+
+- Node.js 14+
+- npm or yarn
+- YouTube Data API v3 key
+- Redis (optional, for caching features)
+- Ollama with Mistral model (for AI insights)
+
+### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/your-username/youtube-analytics-pipeline.git
-
+git clone https://github.com/FalahZKhan/youtube-analytics-pipeline.git
 cd youtube-analytics-pipeline
 ```
 
----
-
-## 2️⃣ Backend Setup
+### Step 2: Backend Setup
 
 ```bash
 cd backend
 
+# Install Python dependencies
 pip install -r requirements.txt
 
+# Set up environment variables
+# Create a .env file with your YouTube API key:
+# YOUTUBE_API_KEY=your_api_key_here
+
+# Start the Flask server
 python app.py
 ```
 
-Backend runs on:
+**Backend runs on:** `http://127.0.0.1:5000`
 
-```text
-http://127.0.0.1:5000
-```
-
----
-
-## 3️⃣ Frontend Setup
+### Step 3: Frontend Setup
 
 ```bash
-cd frontend
+cd ../frontend
 
+# Install Node dependencies
 npm install
 
+# Start the React development server
 npm start
 ```
 
-Frontend runs on:
-
-```text
-http://localhost:3000
-```
+**Frontend runs on:** `http://localhost:3000`
 
 ---
 
-# 📡 API Endpoints
+## 📊 Data Science Workflow
 
-## Get Insights
-
-```http
-GET /api/insights
-```
-
-Returns generated analytical insights.
-
----
-
-## Get Visualization Graphs
-
-```http
-GET /api/graph/<filename>
-```
-
-Returns generated visualization images.
+1. **Data Ingestion** → Fetch video metadata from YouTube API
+2. **Preprocessing** → Clean and normalize data
+3. **Feature Engineering** → Extract meaningful features
+4. **EDA** → Explore patterns and correlations
+5. **Visualization** → Create insightful charts
+6. **Modeling** → Train Linear Regression predictor
+7. **Insights** → Generate AI-powered analysis
+8. **Dashboard** → Present findings interactively
 
 ---
 
-# 📊 Sample Visualizations
+## 🚀 Future Enhancements
 
-The project generates multiple analytical visualizations including:
-
-- Correlation Heatmap
-- Views vs Tags Scatterplot
-- Duration vs Views Boxplot
-- WordCloud Analysis
-- Category-wise Performance Charts
-
----
-
-# 🧠 Learning Outcomes
-
-This project demonstrates understanding of:
-
-- Data preprocessing pipelines
-- Exploratory data analysis
-- REST API development
-- Frontend-backend integration
-- Dashboard engineering
-- Statistical visualization
-- Data-driven insight generation
+### Planned Features
+- **User Authentication** - OAuth login for personalized experiences
+- **Channel Analytics** - Direct integration with user YouTube channel data
+- **Watch Duration Metrics** - Deep dive into viewer engagement
+- **User History** - Track analysis history and saved comparisons
+- **Database Integration** - Store user data and preferences
+- **Advanced Models** - Implement ensemble methods and deep learning
+- **Real-time Alerts** - Notify users of significant performance changes
+- **Export Features** - Generate PDF/Excel reports
+- **API Improvements** - Support for Shorts, Livestreams, and Playlists
 
 ---
 
-# 🔥 Future Improvements
+## 🙏 Acknowledgments
 
-## 🤖 Machine Learning Integration
-- View prediction model
-- Viral video classification
-- Engagement prediction
-
-## 📈 Advanced Analytics
-- NLP-based title analysis
-- Sentiment analysis
-- Trend detection
-- Recommendation engine
-
-## ☁️ Deployment & Scaling
-- Docker support
-- Cloud deployment
-- CI/CD pipelines
-- Database integration
-
-## 👤 User Features
-- CSV upload support
-- User authentication
-- Personalized dashboards
-
----
-
-# 💡 Future Advanced Version
-
-This project can evolve into a complete:
-
-# **Full-Stack YouTube Analytics & Prediction Pipeline**
-
-with:
-
-- Machine learning models
-- Real-time YouTube API integration
-- Automated retraining pipelines
-- AI-powered recommendations
-- Streaming analytics
-
----
-
-# 🧪 Example Data Science Operations Used
-
-```python
-df['log_views'] = np.log1p(df['views'])
-```
-
-```python
-df['engagement_rate'] = (
-    df['likes'] + df['comments']
-) / df['views']
-```
-
----
-
-# 📸 Screenshots
-
-Add screenshots of:
-- Dashboard UI
-- Heatmaps
-- Graphs
-- Insights panel
-
-Example:
-
-```text
-screenshots/dashboard.png
-screenshots/heatmap.png
-```
-
----
-
-# 📝 Recommended `.gitignore`
-
-```gitignore
-node_modules/
-__pycache__/
-.env
-*.pyc
-graphs/*.png
-```
-
----
-
-# 👨‍💻 Author
-
-Developed as a full-stack data science project focused on YouTube analytics, visualization, and insight generation.
-
----
-
-# ⭐ Final Note
-
-This project is more than a simple data analysis notebook.
-
-It combines:
-- analytics
-- APIs
-- visualization
-- frontend engineering
-- backend services
-
-into a complete interactive analytics platform.
+- YouTube Data API v3 documentation
+- Ollama and Mistral community
+- React and Flask communities for excellent documentation
