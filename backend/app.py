@@ -1,21 +1,20 @@
 from flask import Flask, jsonify, send_file, request
-from explore import preprocess_data, generate_graphs
+from utils.explore import preprocess_data, generate_graphs
 import os
 from flask_cors import CORS
 import pandas as pd
 import numpy as np
 from collections import defaultdict
 import pickle
-from feature_extractor import extract_youtube_features
+from utils.feature_extractor import extract_youtube_features, extract_all_features
+from utils.analyzer import get_ai_analysis
 
 app = Flask(__name__)
-CORS(app, origins="*")
-
-# Paths
+CORS(app)
 DATA_PATH = 'data/14_youtube_video_popularity.csv'
 GRAPH_DIR = 'graphs/'
 
-model = pickle.load(open('youtube_predictor.pkl', 'rb'))
+model = pickle.load(open('models/youtube_predictor.pkl', 'rb'))
 
 
 # Load & process
@@ -235,5 +234,72 @@ def youtube_predictor():
             'predicted_views': int(prediction),
             'model_accuracy': 0.7655})
 
+@app.route('/api/compare', methods=['POST'])
+def videos_compare():
+    try:
+        data = request.json 
+        urls = data.get('urls', [])
+        results = []
+        
+        if not isinstance(urls, list):
+            return jsonify({'error': 'urls must be an array'}), 400
+        
+        if not urls:
+            return jsonify({'error': 'urls array cannot be empty'}), 400
+
+        # Check for duplicate URLs
+        unique_urls = set()
+        for url in urls:
+            if not isinstance(url, str) or not url.strip():
+                return jsonify({'error': 'Each URL must be a non-empty string'}), 400
+            
+            normalized_url = url.strip().lower()
+            if normalized_url in unique_urls:
+                return jsonify({'error': 'Duplicate URLs detected. Please provide different videos to compare.'}), 400
+            
+            unique_urls.add(normalized_url)
+
+        for url in urls: 
+            features = extract_all_features(url)
+            if not features:
+                return jsonify({'error': f'Invalid YouTube URL or video not found: {url}'}), 400
+
+            # Convert seconds to MM:SS format
+            duration_seconds = features['duration_sec']
+            minutes = duration_seconds // 60
+            seconds = duration_seconds % 60
+            duration_formatted = f"{minutes}:{seconds:02d}"
+
+            # Calculate CTR (example: likes/views * 100)
+            ctr = (features['likes'] / features['views'] * 100) if features['views'] > 0 else 0
+
+            results.append({
+                'url': url,
+                'title': features['title'],
+                'duration': duration_formatted,
+                'tags_count': features['tags_count'],
+                'views': features['views'],
+                'likes': features['likes'],
+                'comments': features['comments'],
+                'engagement': features['engagement_rate'],  # Renamed for frontend
+                'ctr': ctr,  # Click-through rate
+                'subscribers': features.get('subscription_count', 0),  # Renamed for frontend
+                'category': features.get('category', 'Unknown'),  # Add if available
+                'channel': features.get('channel_title', 'Unknown'),  # Renamed for frontend
+                'uploadDate': features.get('published_at', 'N/A'),  # Renamed for frontend
+                'avgViewDuration': features.get('avg_view_duration', '0:00'),  # Add if available
+            })
+
+        analysis = get_ai_analysis(results)
+
+        return jsonify({
+            'success': True,
+            'results': results,
+            'ai_analysis': analysis
+        })
+    except Exception as e:
+        print(f"Error in /api/compare: {str(e)}")
+        return jsonify({'error': f'Server error: {str(e)}'}), 500
+         
 if __name__ == '__main__':
     app.run(debug=True)
